@@ -1,0 +1,22 @@
+$NomTache = "Tri-Automatique-Telechargements"
+$CheminScript = "C:\Scripts\Trier-Telechargements.ps1"
+
+$Action = New-ScheduledTaskAction `
+    -Execute "powershell.exe" `
+    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$CheminScript`""
+
+# Exécution chaque dimanche à 18h00
+$Declencheur = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At "18:00"
+
+# Exécute la tâche dès que possible si le PC était éteint à l'heure prévue, même sur batterie
+$Parametres = New-ScheduledTaskSettingsSet `
+    -AllowStartIfOnBatteries `
+    -DontStopIfGoingOnBatteries `
+    -StartWhenAvailable
+
+Register-ScheduledTask `
+    -TaskName $NomTache `
+    -Action $Action `
+    -Trigger $Declencheur `
+    -Settings $Parametres `
+    -Description "Trie chaque semaine les fichiers à la racine du dossier Téléchargements."
