@@ -109,7 +109,8 @@ function calculateKaprekar() {
     
     steps.forEach((step, index) => {
         if (index === 0) {
-            html += `<div class="step">Départ : ${formatNumberWithZeros(step.numberStr, n)}</div>`;
+            const className = step.isFinal ? 'step final' : 'step';
+            html += `<div class="${className}">Départ : ${formatNumberWithZeros(step.numberStr, n)}</div>`;
         } else {
             const operation = `${formatNumberWithZeros(String(step.maxNum), n)} - ${formatNumberWithZeros(String(step.minNum), n)} = ${formatNumberWithZeros(step.numberStr, n)}`;
             const className = step.isFinal ? 'step final' : 'step';
